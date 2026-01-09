@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAE SERVIDOR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="crt-overlay"></div>
+    <div class="main-layout">
+        <div class="terminal-container">
+            <div class="header">
+                <span class="status">SISTEMA: ONLINE</span>
+                <span class="status">USUÁRIO: ANONYMOUS</span>
+                <span class="status">ALVO: TRAE SERVIDOR</span>
+            </div>
+            <div id="output"></div>
+            <div class="input-line">
+                <span class="prompt">root@trae-hack:~$</span>
+                <input type="text" id="command-input" autocomplete="off" autofocus>
+            </div>
+        </div>
+        <div class="visualizer-container">
+            <div class="vis-header">GLOBAL SURVEILLANCE</div>
+            <div id="globe-canvas"></div>
+            <div class="vis-data">
+                <div>LAT: <span id="lat-display">00.0000</span></div>
+                <div>LON: <span id="lon-display">00.0000</span></div>
+                <div class="blink">SEARCHING...</div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

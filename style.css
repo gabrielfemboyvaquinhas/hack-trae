@@ -1,0 +1,225 @@
+:root {
+    --bg-color: #0b0c0b;
+    --term-green: #4af626;
+    --term-glow: #288c15;
+    --scan-color: rgba(18, 16, 16, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--term-green);
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    text-shadow: 0 0 5px var(--term-glow);
+}
+
+.crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+            rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 4px;
+    z-index: 10;
+    pointer-events: none;
+    animation: flicker 0.15s infinite;
+}
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100vh;
+    width: 100%;
+    padding: 20px;
+    gap: 20px;
+    position: relative;
+    z-index: 5;
+}
+
+.terminal-container {
+    border: 2px solid var(--term-green);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 20px var(--term-glow), inset 0 0 20px var(--term-glow);
+    background-color: rgba(0, 20, 0, 0.9);
+    height: 100%;
+}
+
+.visualizer-container {
+    border: 2px solid var(--term-green);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 20px var(--term-glow), inset 0 0 20px var(--term-glow);
+    background-color: rgba(0, 20, 0, 0.9);
+    height: 100%;
+    position: relative;
+}
+
+.vis-header {
+    border-bottom: 1px solid var(--term-green);
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+#globe-canvas {
+    flex-grow: 1;
+    width: 100%;
+    overflow: hidden;
+}
+
+.vis-data {
+    border-top: 1px solid var(--term-green);
+    padding: 10px;
+    display: flex;
+    justify-content: space-around;
+    font-size: 0.9rem;
+}
+
+.blink {
+    animation: blinker 1s linear infinite;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--term-green);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+#output {
+    flex-grow: 1;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    margin-bottom: 20px;
+}
+
+/* Custom Scrollbar */
+#output::-webkit-scrollbar {
+    width: 10px;
+}
+
+#output::-webkit-scrollbar-track {
+    background: #000;
+}
+
+#output::-webkit-scrollbar-thumb {
+    background: var(--term-green);
+}
+
+.input-line {
+    display: flex;
+    align-items: center;
+}
+
+.prompt {
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+#command-input {
+    background: transparent;
+    border: none;
+    color: var(--term-green);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.1rem;
+    flex-grow: 1;
+    outline: none;
+    text-shadow: 0 0 5px var(--term-glow);
+    caret-color: var(--term-green);
+}
+
+/* Utility Classes for JS */
+.log-entry {
+    margin-bottom: 5px;
+}
+
+.error {
+    color: #ff3333;
+    text-shadow: 0 0 5px #aa0000;
+}
+
+.success {
+    color: #33ffff;
+    text-shadow: 0 0 5px #00aaaa;
+}
+
+.warning {
+    color: #ffff33;
+    text-shadow: 0 0 5px #aaaa00;
+}
+
+@keyframes flicker {
+    0% {
+        opacity: 0.97;
+    }
+
+    5% {
+        opacity: 0.95;
+    }
+
+    95% {
+        opacity: 0.99;
+    }
+
+    100% {
+        opacity: 0.94;
+    }
+}
+
+@keyframes blinker {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 768px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+
+    .main-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        height: auto;
+        padding: 10px;
+    }
+
+    .terminal-container {
+        height: 60vh;
+        min-height: 300px;
+    }
+
+    .visualizer-container {
+        height: 40vh;
+        min-height: 250px;
+    }
+
+    .header {
+        font-size: 0.8rem;
+        flex-direction: center;
+        flex-wrap: wrap;
+    }
+
+    .prompt {
+        font-size: 0.9rem;
+    }
+
+    #command-input {
+        font-size: 1rem;
+    }
+}
